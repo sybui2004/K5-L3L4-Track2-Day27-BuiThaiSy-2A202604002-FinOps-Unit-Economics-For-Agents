@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # để import common/
 
-from common.pricing import CACHE_READ_MULT, CACHE_WRITE_MULT, MTOK, PRICES  # noqa: F401
+from common.pricing import CACHE_READ_MULT, CACHE_WRITE_MULT, LONG_CONTEXT, MTOK, PRICES  # noqa: F401
 
 SEGMENT_TOKENS = {"system": 3_000, "policy": 4_000, "tools": 1_000, "order": 20, "question": 180}
 
@@ -23,8 +23,13 @@ def expected_request_cost(model, prefix_tokens, suffix_tokens, output_tokens, hi
     - Có hit_rate: tỉ lệ hit đọc prefix với CACHE_READ_MULT[model],
       tỉ lệ miss (1 - hit_rate) GHI prefix với CACHE_WRITE_MULT[ttl].
     - suffix luôn tính giá input thường; output tính giá output.
+    - Giá input/output chọn theo tổng prompt (prefix + suffix): vượt ngưỡng LONG_CONTEXT
+      thì dùng giá long-context, khớp với ledger bài 1 (rates_for).
     """
     in_price, out_price = PRICES[model]["input"], PRICES[model]["output"]
+    long_ctx = LONG_CONTEXT.get(model)
+    if long_ctx is not None and prefix_tokens + suffix_tokens > long_ctx["threshold"]:
+        in_price, out_price = long_ctx["input"], long_ctx["output"]
     if hit_rate is None:
         prefix_mult = 1.0
     else:
