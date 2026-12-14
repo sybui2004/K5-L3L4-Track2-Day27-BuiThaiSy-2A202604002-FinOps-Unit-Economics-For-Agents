@@ -20,3 +20,13 @@ cut_cascade_th06: $0.00199 eval 0.905
 cut_haiku_only: $0.00049 eval 0.818
 cut_scale_to_zero: $0.0068 eval 0.92
 cut_prefix_order_id_first: $0.0091 eval 0.92
+== Bài 4 (review): so TTL 5m vs 1h ở hit rate thực tế, hệ số prefix
+h5=50%: 5m 0.650 | h1=60%: 1h 0.830
+h5=50%: 5m 0.650 | h1=70%: 1h 0.635
+h5=20.8% -> 1h rẻ hơn khi h1 > 51.3%
+h5=50.0% -> 1h rẻ hơn khi h1 > 69.2%
+h5=80.0% -> 1h rẻ hơn khi h1 > 87.7%
+== Bài 6 (review): kiểu giữ log của trace bình thường
+DEBUG+INFO: 45 trace
+INFO: 403 trace
+none: 3985 trace
