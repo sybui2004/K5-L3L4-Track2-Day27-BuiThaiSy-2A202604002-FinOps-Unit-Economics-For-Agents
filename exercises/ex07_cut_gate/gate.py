@@ -20,6 +20,8 @@ import sys
 
 from common.paths import data_path
 
+EVAL_DECIMALS = 9  # độ chính xác khi so mức giảm eval với SLO
+
 REASONS = {
     "eval_below_min": "eval score dưới ngưỡng tối thiểu",
     "eval_regression": "eval score giảm quá mức cho phép so với baseline",
@@ -63,7 +65,8 @@ def validate_cut(baseline, candidate, slo):
     reasons = []
     if candidate["eval_score"] < slo["min_eval_score"]:
         reasons.append("eval_below_min")
-    if baseline["eval_score"] - candidate["eval_score"] > slo["max_eval_drop"]:
+    # Làm tròn để tránh sai số float: 0.92 - 0.90 = 0.020000000000000018 phải được coi là đúng 0.02.
+    if round(baseline["eval_score"] - candidate["eval_score"], EVAL_DECIMALS) > slo["max_eval_drop"]:
         reasons.append("eval_regression")
     if percentile(candidate["latency_ms"], 95) > slo["p95_latency_ms"]:
         reasons.append("latency_p95")
