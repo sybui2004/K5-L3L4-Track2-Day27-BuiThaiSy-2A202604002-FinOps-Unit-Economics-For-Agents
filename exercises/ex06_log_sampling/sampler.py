@@ -73,12 +73,15 @@ def keep_log(trace: dict, log: dict) -> bool:
 
 def apply_policy(traces: list[dict]) -> list[tuple[str, str]]:
     """Trả về danh sách (trace_id, level) của mọi log được giữ, theo thứ tự xuất hiện."""
-    return [
-        (trace["trace_id"], log["level"])
-        for trace in traces
-        for log in trace["logs"]
-        if keep_log(trace, log)
-    ]
+    kept = []
+    for trace in traces:
+        # Quyết định theo trace chỉ tính một lần, không lặp lại cho từng log (cùng kết quả với keep_log).
+        keep_all = must_keep_trace(trace)
+        b = bucket(trace["trace_id"])
+        for log in trace["logs"]:
+            if keep_all or b < KEEP_RATE[log["level"]]:
+                kept.append((trace["trace_id"], log["level"]))
+    return kept
 
 
 def log_cost(n_events: int, avg_event_kb: float, ingest_per_gb: float = 0.10, index_per_million: float = 1.70) -> float:
