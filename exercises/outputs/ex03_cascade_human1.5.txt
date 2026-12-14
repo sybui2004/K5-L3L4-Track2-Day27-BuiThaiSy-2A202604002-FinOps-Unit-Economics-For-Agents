@@ -1,0 +1,16 @@
+human_cost_usd=1.5
+Baseline 100% Sonnet: resolution 98.3%, $0.03413/resolved
+  th | escalate | resolution | $/resolved | gate | pareto
+ 0.0 |     0.0% |      81.8% | $  0.33423 | FAIL | 
+ 0.1 |     0.0% |      81.8% | $  0.33423 | FAIL | 
+ 0.2 |     0.0% |      81.8% | $  0.33423 | FAIL | 
+ 0.3 |     0.0% |      81.8% | $  0.33423 | FAIL | 
+ 0.4 |     5.6% |      84.7% | $  0.27197 | FAIL | 
+ 0.5 |    10.7% |      87.4% | $  0.21769 | FAIL | 
+ 0.6 |    17.4% |      90.5% | $  0.15945 | PASS | 
+ 0.7 |    24.0% |      93.8% | $  0.10164 | PASS | 
+ 0.8 |    42.0% |      97.1% | $  0.04868 | PASS | 
+ 0.9 |    70.7% |      98.0% | $  0.03681 | PASS | 
+ 1.0 |   100.0% |      98.3% | $  0.03454 | PASS | *
+Ngưỡng chọn (gate 90%): 1.0 (resolution 98.3%, $0.03454/resolved)
+Ngưỡng rẻ nhất không cần gate: 1.0 ($0.03454/resolved)

@@ -1,0 +1,32 @@
+== Bài 1
+per call: A $0.01000, B $0.00050 -> B rẻ hơn 20.0x
+per resolved: A $0.1652, B $0.6486 -> B đắt hơn 3.93x
+B tổng $45.40: human $45.00 (99.1%), model $0.20 (0.4%), tool $0.20 (0.4%)
+A tổng $15.20: human $12.00 (78.9%), model+tool $3.20
+AI cost A $3.2000, B $0.4000; H hoà vốn = $0.0851
+kiểm tra: A 0.042182 B 0.042182
+== Bài 3
+chọn 0.6: $0.00199 vs Sonnet $0.00819 -> tiết kiệm 75.6%
+ngưỡng đắt hơn Sonnet-only: [(1.0, 0.0086, 'esc 100.0%')]
+th1.0 total $8.4493 vs Sonnet total $8.0470, chênh = Haiku cost $0.4023
+human=1.5: chọn 1.0 $0.03454; Sonnet-only $0.03413; th0.6 $0.15945
+== Bài 4
+hit80%: $0.01004, output $0.0050 = 49.8%; prefix 0.00464; suffix 0.0004
+no cache: output share 23.4%
+order-id-first (hit 0, 5m): $0.02540/req vs no-cache $0.02140 (+18.7%)
+== Bài 7
+baseline: $0.00819 eval 0.92
+cut_cascade_th06: $0.00199 eval 0.905
+cut_haiku_only: $0.00049 eval 0.818
+cut_scale_to_zero: $0.0068 eval 0.92
+cut_prefix_order_id_first: $0.0091 eval 0.92
+== Bài 4 (review): so TTL 5m vs 1h ở hit rate thực tế, hệ số prefix
+h5=50%: 5m 0.650 | h1=60%: 1h 0.830
+h5=50%: 5m 0.650 | h1=70%: 1h 0.635
+h5=20.8% -> 1h rẻ hơn khi h1 > 51.3%
+h5=50.0% -> 1h rẻ hơn khi h1 > 69.2%
+h5=80.0% -> 1h rẻ hơn khi h1 > 87.7%
+== Bài 6 (review): kiểu giữ log của trace bình thường
+DEBUG+INFO: 45 trace
+INFO: 403 trace
+none: 3985 trace

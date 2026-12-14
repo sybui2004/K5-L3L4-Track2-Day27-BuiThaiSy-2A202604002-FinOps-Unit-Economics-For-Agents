@@ -20,6 +20,8 @@ import sys
 
 from common.paths import data_path
 
+EVAL_DECIMALS = 9  # độ chính xác khi so mức giảm eval với SLO
+
 REASONS = {
     "eval_below_min": "eval score dưới ngưỡng tối thiểu",
     "eval_regression": "eval score giảm quá mức cho phép so với baseline",
@@ -40,8 +42,13 @@ def percentile(values, p):
 
     values rỗng hoặc p ngoài khoảng (0, 100] -> raise ValueError.
     """
-    # TODO 1
-    raise NotImplementedError("TODO 1: percentile")
+    if not values:
+        raise ValueError("percentile của danh sách rỗng")
+    if not 0 < p <= 100:
+        raise ValueError(f"p phải nằm trong (0, 100], nhận {p}")
+    ordered = sorted(values)
+    k = math.ceil(p / 100 * len(ordered))
+    return ordered[k - 1]
 
 
 def validate_cut(baseline, candidate, slo):
@@ -55,8 +62,19 @@ def validate_cut(baseline, candidate, slo):
 
     passed = True khi reasons rỗng.
     """
-    # TODO 2
-    raise NotImplementedError("TODO 2: validate_cut")
+    reasons = []
+    if candidate["eval_score"] < slo["min_eval_score"]:
+        reasons.append("eval_below_min")
+    # Làm tròn để tránh sai số float: 0.92 - 0.90 = 0.020000000000000018 phải được coi là đúng 0.02.
+    if round(baseline["eval_score"] - candidate["eval_score"], EVAL_DECIMALS) > slo["max_eval_drop"]:
+        reasons.append("eval_regression")
+    if percentile(candidate["latency_ms"], 95) > slo["p95_latency_ms"]:
+        reasons.append("latency_p95")
+    if percentile(candidate["ttft_ms"], 95) > slo["p95_ttft_ms"]:
+        reasons.append("ttft_p95")
+    if candidate["cost_per_resolved"] >= baseline["cost_per_resolved"]:
+        reasons.append("no_savings")
+    return not reasons, reasons
 
 
 def main(argv=None) -> int:
