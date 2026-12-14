@@ -26,3 +26,6 @@ htmlcov/
 .idea/
 .DS_Store
 instructor_solutions/
+
+# Tài liệu spec/plan cục bộ
+docs/
